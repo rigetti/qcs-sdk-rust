@@ -93,6 +93,8 @@ jobs:
         with:
           enable-cache: true
           cache-dependency-glob: crates/lib/uv.lock
+          # The newest Python that release-python.yml builds wheels for, not the runner's system Python.
+          python-version: "3.13"
 
       - name: Test Python Package
         run: |
