@@ -111,7 +111,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 wheels = [
@@ -826,36 +826,36 @@ wheels = [
 
 [[package]]
 name = "qcs-api-client-common"
-version = "0.27.3"
+version = "0.28.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "grpc-interceptor" },
     { name = "grpcio" },
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/18/db/b33859b46facee090e002eda0994478ab7dfbf01ee6e8a99137a5812ae2b/qcs_api_client_common-0.27.3.tar.gz", hash = "sha256:4ec9d94fdec6b931e703cdfaddec275573b4916626ee5ee2a27d3029e81d9ba3", size = 133199, upload-time = "2026-11-04T22:38:08.215Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e1/29/a6fed6ee9b63b97e5e8b90a1e8d36aeb56be86e51fd570812ae1c675de19/qcs_api_client_common-0.28.1.tar.gz", hash = "sha256:91c9e94dabc766c37b6cdef92ebf507304a9116d7a5ad6f86bdd3a1d729dc61d", size = 135013, upload-time = "2026-12-14T17:47:31.587Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/8c/fb1f0f873067a9565238e373134315c22ad22c22ef6eb3c025cc5518a840/qcs_api_client_common-0.27.3-cp310-cp310-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:4bb7348fffb5a20212f174730193067e98ff3317bba6ecd58bcc3aa7881c52d3", size = 9170730, upload-time = "2026-11-04T22:37:41.584Z" },
-    { url = "https://files.pythonhosted.org/packages/fb/7d/43d1c3fb5781404df43ccb653e230d4219425356995b97a628695b25be3c/qcs_api_client_common-0.27.3-cp310-cp310-manylinux_2_28_aarch64.whl", hash = "sha256:e311180cf3362af8853d59705c0e68d7fbd1f80db2fb01debcceecdf6a0a5660", size = 5067767, upload-time = "2026-11-04T22:37:43.65Z" },
-    { url = "https://files.pythonhosted.org/packages/8d/1a/333ce2d26eb2ae86bbc3547dd22b330b1506bbb06a6a7b35f694bab36c27/qcs_api_client_common-0.27.3-cp310-cp310-manylinux_2_28_x86_64.whl", hash = "sha256:37c3827f58e792f73ce08e65631c5c758505f24870c625375ab82fad56f8a92b", size = 5067236, upload-time = "2026-11-04T22:37:45.413Z" },
-    { url = "https://files.pythonhosted.org/packages/8e/a2/d97125699de3bed4fdd83c4816fad9317166569fdc3dbff3e7e67757f9fd/qcs_api_client_common-0.27.3-cp310-cp310-win_amd64.whl", hash = "sha256:8aebf4b0482b7359fabdbbdacfe811dc7cafc2cab676a5fcf2895a62bea2154f", size = 4120166, upload-time = "2026-11-04T22:37:47.135Z" },
-    { url = "https://files.pythonhosted.org/packages/f7/79/a9059e153a42d3679312f50c22692816b42d1ac15cd7506580ef431ced8c/qcs_api_client_common-0.27.3-cp311-cp311-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:810874198a912f179691e240da3b972c909ef93d590ea62a0568ec01c9727f82", size = 9171721, upload-time = "2026-11-04T22:37:48.614Z" },
-    { url = "https://files.pythonhosted.org/packages/40/ec/c00392922b19199ef8cfce31a8e04b15a3f9b81325940c91ae4b22782ae7/qcs_api_client_common-0.27.3-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:5d5dba254a79d3732b712e5425bd10489daaaa8c7f3a8d3bde0974e27c6c8796", size = 5065135, upload-time = "2026-11-04T22:37:50.778Z" },
-    { url = "https://files.pythonhosted.org/packages/8c/73/efd18417db543ad844753dab0f3e16ecc088a54c72d0465f6ac9686c6562/qcs_api_client_common-0.27.3-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:09d8d42da1cf43dc0eb9de4a0aa2149dbc9f2f9c97ee73ac08d06e6033f01f99", size = 5066681, upload-time = "2026-11-04T22:37:52.652Z" },
-    { url = "https://files.pythonhosted.org/packages/e8/70/e871eb0994bae0a1068c53984ddc463a5c7414e6e4f27536849f84cb5bd7/qcs_api_client_common-0.27.3-cp311-cp311-win_amd64.whl", hash = "sha256:371e83e594fbef27f47c2885c3107bf7daf7b003a748ea2fd1444f1bb18498fe", size = 4119130, upload-time = "2026-11-04T22:37:54.025Z" },
-    { url = "https://files.pythonhosted.org/packages/13/e8/2dd106599c32de8f70e10237e3d6b2bd4c5f40766517c6e68bd6ecf42968/qcs_api_client_common-0.27.3-cp312-cp312-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:608d8b6ffae77825c2156bbd4051c1cdc94179a32d9f0044c395d131c85aa748", size = 9172337, upload-time = "2026-11-04T22:37:55.697Z" },
-    { url = "https://files.pythonhosted.org/packages/69/2d/fcfb1957b00cf894676d9e4c53b41454da4ea5de795ec77f3b9605511640/qcs_api_client_common-0.27.3-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:558a3dd78879c2dfee20841fa89509482ed41f05c8c66710f542240c05b133f3", size = 5050939, upload-time = "2026-11-04T22:37:57.61Z" },
-    { url = "https://files.pythonhosted.org/packages/d9/8b/c2007186cbbedbe6a73515b2ae30386a500552ea70b0f6f9bac555abd4b2/qcs_api_client_common-0.27.3-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:5a17628fab1be79b473a37835c8c7faa9ca741aa5837f58e37e9047835c6776a", size = 5054809, upload-time = "2026-11-04T22:37:58.953Z" },
-    { url = "https://files.pythonhosted.org/packages/c6/c5/a9453830c1e228e5bf60e75ab6958ffdfaf3d741037c868a20775a92536b/qcs_api_client_common-0.27.3-cp312-cp312-win_amd64.whl", hash = "sha256:5877d338b89a939268f595b6c27739974d675e44d1dc5152ad6ba1b7702f8f75", size = 4113805, upload-time = "2026-11-04T22:38:00.414Z" },
-    { url = "https://files.pythonhosted.org/packages/4e/8e/887d9ae49f0ece4b920e1a242deba0e8442d374c4c3af9bbb9aa5f0b39e4/qcs_api_client_common-0.27.3-cp313-cp313-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:17d0fa0f25cb5d9336d9a295db8035e905fdb4918309042c8d45b07e97d83715", size = 9175048, upload-time = "2026-11-04T22:38:01.854Z" },
-    { url = "https://files.pythonhosted.org/packages/e0/c7/8cf4e95bad744ba494b6970ef0ee15aef99f11caeabc1832ea59317418fd/qcs_api_client_common-0.27.3-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:faec5a97d891054414fd6ab4d8be12c6f3d25c3e4b8c5ad416e79df447f60d78", size = 5051511, upload-time = "2026-11-04T22:38:03.797Z" },
-    { url = "https://files.pythonhosted.org/packages/a5/71/0a583b719708fbd8efd9ddb8dfb655766cd96d4d13cc0f8281063d7ea67b/qcs_api_client_common-0.27.3-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:ff4f35f7674407560637a7019983f5319054baf6e421dc1507af434ed75c241e", size = 5052465, upload-time = "2026-11-04T22:38:05.13Z" },
-    { url = "https://files.pythonhosted.org/packages/cb/7c/e6e92db52f906de4e2db83e24099fd640449f0251b6ba31cd92f9bcaae61/qcs_api_client_common-0.27.3-cp313-cp313-win_amd64.whl", hash = "sha256:9fbb2fc7561ac0890748299689c1d0a31a113d3473a1cde0f548a998f2f75bc2", size = 4117443, upload-time = "2026-11-04T22:38:06.667Z" },
+    { url = "https://files.pythonhosted.org/packages/68/0a/11815181ae781f7083f5924c99fb6529b6bb0e99d87806d96180aebb5959/qcs_api_client_common-0.28.1-cp310-cp310-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:aaabf507e5c9cb84af8b59e9f03c80ef231a832e1f265c754de82e8f728b768d", size = 9330279, upload-time = "2026-12-14T17:46:55.902Z" },
+    { url = "https://files.pythonhosted.org/packages/98/11/d3c32334dbd014f24ed55406adc2a1ace46fdc1013b76a5ab2b69ba6dd49/qcs_api_client_common-0.28.1-cp310-cp310-manylinux_2_28_aarch64.whl", hash = "sha256:f0acf16bf982ebb4aa168fda92b514ea439dfb946f1db9dff337395ea266d7ce", size = 5176277, upload-time = "2026-12-14T17:46:58.3Z" },
+    { url = "https://files.pythonhosted.org/packages/11/4b/3959d9987f134e5b88c8adae430df81851129be0e20812744bcb67f22a75/qcs_api_client_common-0.28.1-cp310-cp310-manylinux_2_28_x86_64.whl", hash = "sha256:9214bc654ed12a6e17fb8c5c26c351dc05b0c4db14e9bb7129ef26022af433dc", size = 5156702, upload-time = "2026-12-14T17:47:00.321Z" },
+    { url = "https://files.pythonhosted.org/packages/30/6a/7600495e358c4779325ac19786ca2b5519f672e5fd76514b431666f9bf2f/qcs_api_client_common-0.28.1-cp310-cp310-win_amd64.whl", hash = "sha256:9e0e6871bc03e2f53012c5e1139de5e6b3fa55395745929813d0df2a7849b619", size = 4175899, upload-time = "2026-12-14T17:47:02.496Z" },
+    { url = "https://files.pythonhosted.org/packages/38/66/d31b7c55d8fede2e974a6f6f8a258c6e6c4482bbb0a6049b3283d181b25b/qcs_api_client_common-0.28.1-cp311-cp311-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:20dbba3c49a7cf649803281e71bcc7bb94555728f5284c371d34fe32f718fb1d", size = 9327069, upload-time = "2026-12-14T17:47:04.958Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/82/ee7af563b736c01a4db704247ef1a983fdbf30c49259431b1dbbe67dec81/qcs_api_client_common-0.28.1-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:69d6b3140a4b1dc26cde7e5a605ae21a272e6f5cd343cf5533379855272ba218", size = 5174898, upload-time = "2026-12-14T17:47:07.453Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/1f/22d5e4448e688d07b5b349f2252408a44eb9a9d46c157ff14402ed87ce57/qcs_api_client_common-0.28.1-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:65bba69f8a570252f75de06c5bc6fa1773ba3a9a37e4f0ae878a1bcfada8ec13", size = 5156633, upload-time = "2026-12-14T17:47:09.569Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/15/f1b0896d9397cc51b4e46151f1d96f8e55e6565b112eca696c9ab881b331/qcs_api_client_common-0.28.1-cp311-cp311-win_amd64.whl", hash = "sha256:dd36c7376047e64fdf37cf9e4fd9df9f27dc1e518be0e7f76df927448aab5a62", size = 4174887, upload-time = "2026-12-14T17:47:11.259Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/6a/7684e422e81b648c598c8a7198d4583b8fdeb101ac2eda6442c3bf6a8ac3/qcs_api_client_common-0.28.1-cp312-cp312-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:3b39f208b05fc743ecbef1707a81902357c0f369d0cdf41a518fda0ad8da82c7", size = 9316378, upload-time = "2026-12-14T17:47:13.18Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/cb/1c618b286099f3224333d559b7af89e08d6762a6e8f95f014f2f68b27dcf/qcs_api_client_common-0.28.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:922a7fa8bb9048676e95869160d4287b86e65440bcd5f470d1a7b63a93271b11", size = 5167275, upload-time = "2026-12-14T17:47:15.713Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/a2/0ada8ffc5ef22891d1054a3bbae6cda8d4cb55da488a6e82c9e3e088730a/qcs_api_client_common-0.28.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:2025b1f04bdaf1d29c4f7f90aa705828773dc0eee80d106f685e17cf2571f58e", size = 5150184, upload-time = "2026-12-14T17:47:17.973Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/a6/9f72037a641bc71d29d973eed4c1f54da1f3b2dfab582fe391b063aa7a81/qcs_api_client_common-0.28.1-cp312-cp312-win_amd64.whl", hash = "sha256:0bcb7370300e91d4fdd2b15b7cd16df16ab3430103f8328c859dc517c64c9c31", size = 4164163, upload-time = "2026-12-14T17:47:21.029Z" },
+    { url = "https://files.pythonhosted.org/packages/14/f9/10883b119480d20ebccb4b0305c41b6976ffe36490af44efefa1606ac6eb/qcs_api_client_common-0.28.1-cp313-cp313-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:276c01d8411cb41a2180ca27cbb27ac609e7a29d2a921e83869bdedc11c4b5ff", size = 9316895, upload-time = "2026-12-14T17:47:23.241Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/a2/a5f59970b2948bd0e8e7278eff62ecad0b475c9f4ec1840bf219e3ff6b85/qcs_api_client_common-0.28.1-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:b903e0ff8d16313d4505d57eec71a940910f145c61de03804177a09f48cdb622", size = 5167728, upload-time = "2026-12-14T17:47:25.502Z" },
+    { url = "https://files.pythonhosted.org/packages/da/1b/c2a578b41c91a7b8ea6530e0affcf1b836665348ef9a0cfb8878d4ad025c/qcs_api_client_common-0.28.1-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:46238c3d122765c22bbd42c0efd0ed01c8783d795efefda2425ec06c312f0a1d", size = 5147484, upload-time = "2026-12-14T17:47:27.668Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/aa/b1f7088c011b7ba0dc16233b2b149cacdaaace84d7abf14b5638af03101d/qcs_api_client_common-0.28.1-cp313-cp313-win_amd64.whl", hash = "sha256:5fb500454bea3eec9d812cd5ac807458a70afa3438be2599182059fa83aa1358", size = 4161628, upload-time = "2026-12-14T17:47:29.86Z" },
 ]
 
 [[package]]
 name = "qcs-sdk-python"
-version = "0.31.2"
+version = "0.31.3"
 source = { virtual = "." }
 dependencies = [
     { name = "qcs-api-client-common" },
@@ -881,7 +881,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "qcs-api-client-common", specifier = ">=0.19.0,<0.28.0" }]
+requires-dist = [{ name = "qcs-api-client-common", specifier = ">=0.28.1,<0.29.0" }]
 
 [package.metadata.requires-dev]
 dev = [

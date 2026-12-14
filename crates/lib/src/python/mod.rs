@@ -92,6 +92,11 @@ fn init_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
         Err(e) => eprintln!("Failed to initialize the qcs_sdk logger: {e}"),
     }
 
+    // More than one rustls crypto provider is compiled in, so rustls cannot choose a process default itself, and
+    // anything that asks for one panics. Python programs never install one, so install it here, unless the
+    // process already has one.
+    drop(rustls::crypto::aws_lc_rs::default_provider().install_default());
+
     let py = m.py();
     init_submodule("qcs_sdk._qcs_sdk", py, m)?;
 

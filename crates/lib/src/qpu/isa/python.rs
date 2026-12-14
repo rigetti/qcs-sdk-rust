@@ -1,3 +1,5 @@
+use std::convert::TryFrom;
+
 use pyo3::prelude::*;
 use rigetti_pyo3::{create_init_submodule, impl_repr, py_function_sync_async};
 use serde::{Deserialize, Serialize};
@@ -8,7 +10,7 @@ use pyo3_stub_gen::{
     impl_stub_type,
 };
 
-use qcs_api_client_openapi::models;
+use qcs_api_client_openapi::{jiff, models};
 
 use crate::{
     client::Qcs,
@@ -435,6 +437,28 @@ impl From<Node> for models::Node {
     }
 }
 
+// The Python class keeps `chrono` timestamps because `pyo3-stub-gen` has no `jiff` support.
+fn timestamp_to_chrono(timestamp: jiff::Timestamp) -> chrono::DateTime<chrono::FixedOffset> {
+    // jiff's sub-second part takes the sign of the seconds; chrono's is never negative.
+    let (mut seconds, mut nanoseconds) = (timestamp.as_second(), timestamp.subsec_nanosecond());
+    if nanoseconds < 0 {
+        seconds -= 1;
+        nanoseconds += 1_000_000_000;
+    }
+    let nanoseconds = u32::try_from(nanoseconds).expect("non-negative after normalizing");
+    chrono::DateTime::from_timestamp(seconds, nanoseconds)
+        .expect("jiff's timestamp range is within chrono's")
+        .fixed_offset()
+}
+
+fn timestamp_from_chrono(timestamp: chrono::DateTime<chrono::FixedOffset>) -> jiff::Timestamp {
+    let nanoseconds = i32::try_from(timestamp.timestamp_subsec_nanos())
+        .expect("sub-second nanoseconds are less than a billion");
+    // Python's `datetime` stops at year 9999, inside jiff's range.
+    jiff::Timestamp::new(timestamp.timestamp(), nanoseconds)
+        .expect("a Python datetime is within jiff's timestamp range")
+}
+
 impl From<models::Characteristic> for Characteristic {
     fn from(characteristic: models::Characteristic) -> Self {
         Self {
@@ -442,7 +466,7 @@ impl From<models::Characteristic> for Characteristic {
             name: characteristic.name,
             node_ids: characteristic.node_ids,
             parameter_values: characteristic.parameter_values,
-            timestamp: characteristic.timestamp,
+            timestamp: timestamp_to_chrono(characteristic.timestamp),
             value: characteristic.value,
         }
     }
@@ -455,7 +479,7 @@ impl From<Characteristic> for models::Characteristic {
             name: characteristic.name,
             node_ids: characteristic.node_ids,
             parameter_values: characteristic.parameter_values,
-            timestamp: characteristic.timestamp,
+            timestamp: timestamp_from_chrono(characteristic.timestamp),
             value: characteristic.value,
         }
     }
@@ -705,5 +729,27 @@ py_function_sync_async! {
         list_isas(&client, None)
             .await
             .map_err(Into::into)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{jiff, timestamp_from_chrono, timestamp_to_chrono};
+
+    #[test]
+    fn timestamps_round_trip_through_chrono() {
+        for timestamp in [
+            jiff::Timestamp::UNIX_EPOCH,
+            "2026-12-14T20:03:44.954123456Z".parse().unwrap(),
+            // Before the epoch, jiff's sub-second part is negative and chrono's is not.
+            "1969-12-31T23:59:59.25Z".parse().unwrap(),
+        ] {
+            let chrono = timestamp_to_chrono(timestamp);
+            assert_eq!(
+                chrono,
+                chrono::DateTime::parse_from_rfc3339(&timestamp.to_string()).unwrap()
+            );
+            assert_eq!(timestamp_from_chrono(chrono), timestamp);
+        }
     }
 }
