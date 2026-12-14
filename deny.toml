@@ -64,15 +64,9 @@ feature-depth = 1
 # https://embarkstudios.github.io/cargo-deny/checks/advisories/cfg.html
 [advisories]
 ignore = [
-    # `pyo3-stub-gen` uses `rustpython-parser` which uses `rust-unic` crates, which are now unmaintained.
-    # Hopefully `pyo3-stub-gen` will switch to `ruff_python_parser`: https://github.com/Jij-Inc/pyo3-stub-gen/issues/359
-    # We'll ignore it for now, since `pyo3-stub-gen` is effectively a build-time dependency anyway.
-    { id = "RUSTSEC-2025-0075", reason = "rust-unic is unmaintained, but a transitive dependency of pyo3-stub-gen" },
-    { id = "RUSTSEC-2025-0080", reason = "rust-unic is unmaintained, but a transitive dependency of pyo3-stub-gen" },
-    { id = "RUSTSEC-2025-0081", reason = "rust-unic is unmaintained, but a transitive dependency of pyo3-stub-gen" },
-    { id = "RUSTSEC-2025-0098", reason = "rust-unic is unmaintained, but a transitive dependency of pyo3-stub-gen" },
-    { id = "RUSTSEC-2025-0090", reason = "rust-unic is unmaintained, but a transitive dependency of pyo3-stub-gen" },
-    { id = "RUSTSEC-2025-0100", reason = "rust-unic is unmaintained, but a transitive dependency of pyo3-stub-gen" },
+    # chrono has no maintained successor release. It reaches us through `oauth2` and `pbjson-types`, and the Python
+    # bindings use it for `datetime` values because `pyo3-stub-gen` has no `jiff` support.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, but required by oauth2, pbjson-types and the Python stubs" },
 ]
 yanked = "deny"
 unused-ignored-advisory = "deny"
