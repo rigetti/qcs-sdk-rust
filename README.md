@@ -1,5 +1,12 @@
 # QCS Rust SDK
 
+> [!NOTE]
+> This SDK is actively maintained by Rigetti. Development, CI, and releases are now managed outside of GitHub,
+> and this repository is updated as part of each release.
+>
+> **Issues are encouraged.** They are monitored here and addressed upstream, so please keep filing bug reports and
+> feature requests. **Pull requests are disabled.** If you'd like to propose a change, please open an issue to discuss it.
+
 This repo provides two crates:
 
 - `qcs` which is the Rust SDK for executing quantum programs on Rigetti QPUs; and
